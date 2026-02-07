@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love Pragya 💖 | Rose Day</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f9d5e5, #ffb6c1, #ffccd5);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+            z-index: 2;
+        }
+
+        .photo-frame {
+            width: 400px;
+            height: 500px;
+            margin: 0 auto 30px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 
+                0 25px 50px rgba(255, 0, 0, 0.3),
+                0 0 0 15px white,
+                0 0 0 20px #ff3366,
+                0 0 0 25px white;
+            animation: float 6s ease-in-out infinite;
+            transition: transform 0.5s ease;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.02);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.05);
+        }
+
+        .fallback-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #ff3366, #ff6699);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .fallback-image .heart {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        .fallback-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .love-message {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 40px;
+            border-radius: 20px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(255, 0, 0, 0.2);
+            border: 3px solid #ff3366;
+            position: relative;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        .message-text {
+            font-size: 2.8em;
+            color: #ff3366;
+            font-weight: bold;
+            line-height: 1.4;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .name {
+            color: #ff0066;
+            font-size: 1.5em;
+            display: block;
+            margin-top: 15px;
+            animation: heartbeat 1.5s infinite;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hearts {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2em;
+            background: #ff3366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .petals {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .petal {
+            position: absolute;
+            background: #ff3366;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            opacity: 0.7;
+            animation: fall linear infinite;
+        }
+
+        .instructions {
+            color: #ff3366;
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .upload-btn {
+            background: linear-gradient(45deg, #ff3366, #ff6699);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .upload-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes fadeInUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(255, 51, 102, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(255, 51, 102, 0.8); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .photo-frame {
+                width: 320px;
+                height: 400px;
+            }
+            
+            .message-text {
+                font-size: 2.2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-frame {
+                width: 280px;
+                height: 350px;
+            }
+            
+            .message-text {
+                font-size: 1.8em;
+            }
+            
+            .love-message {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Rose Petals Animation -->
+    <div class="petals" id="petals"></div>
+
+    <div class="container">
+        <div class="photo-frame">
+            <!-- Trying multiple image sources -->
+            <img src="https://i.ibb.co/qFRPHrb8/rose-day.jpg" 
+                 alt="🤭" 
+                 id="mainPhoto"
+                 onerror="this.style.display='none'; document.getElementById('fallback').style.display='flex';">
+            <div class="fallback-image" id="fallback" style="display: none;">
+                <div class="heart">💖</div>
+                <div class="fallback-text">
+                    My Love for<br>
+                    <span style="color: #ff0066; font-size: 1.8em;">PRAGYA</span><br>
+                    <p style="font-size: 1em; margin-top: 10px;">(Click "Upload Photo" to add your picture)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="love-message">
+            <div class="hearts">💖</div>
+            <div class="message-text">
+                I LOVE YOUU 🤭💕
+                <span class="name">Pragya 😍</span>
+                Happy Rose Day, Babyy! 🤭🌹
+            </div>
+            <p class="instructions">This rose and my heart belong only to you</p>
+            
+            <button class="upload-btn" onclick="uploadPhoto()">
+                📷 Upload Your Photo
+            </button>
+            <input type="file" id="photoUpload" accept="image/*" style="display: none;" onchange="handlePhotoUpload(event)">
+        </div>
+    </div>
+
+    <script>
+        // Create falling rose petals
+        function createPetals() {
+            const petalsContainer = document.getElementById('petals');
+            const petalCount = 40;
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.className = 'petal';
+                
+                // Random size
+                const size = Math.random() * 25 + 15;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                
+                // Random position
+                petal.style.left = `${Math.random() * 100}vw`;
+                
+                // Random animation
+                const duration = Math.random() * 10 + 10;
+                const delay = Math.random() * 5;
+                petal.style.animationDuration = `${duration}s`;
+                petal.style.animationDelay = `${delay}s`;
+                
+                // Random color variation
+                const hue = Math.floor(Math.random() * 10) + 330;
+                petal.style.backgroundColor = `hsl(${hue}, 100%, 65%)`;
+                
+                petalsContainer.appendChild(petal);
+            }
+        }
+
+        // Photo upload functions
+        function uploadPhoto() {
+            document.getElementById('photoUpload').click();
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const mainPhoto = document.getElementById('mainPhoto');
+                    const fallback = document.getElementById('fallback');
+                    
+                    mainPhoto.src = e.target.result;
+                    mainPhoto.style.display = 'block';
+                    fallback.style.display = 'none';
+                    
+                    // Show success message
+                    const loveMessage = document.querySelector('.love-message');
+                    const originalHTML = loveMessage.innerHTML;
+                    
+                    loveMessage.innerHTML = `
+                        <div class="hearts">💖</div>
+                        <div class="message-text">
+                            Perfect! 💖
+                            <span class="name">Pragya</span>
+                            Now this is truly us!
+                        </div>
+                        <p class="instructions">Your beautiful photo has been added!</p>
+                    `;
+                    
+                    setTimeout(() => {
+                        loveMessage.innerHTML = originalHTML;
+                    }, 3000);
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Add click effect to the photo
+        document.querySelector('.photo-frame').addEventListener('click', function() {
+            this.style.animation = 'none';
+            this.style.boxShadow = '0 0 40px rgba(255, 51, 102, 0.8)';
+            
+            setTimeout(() => {
+                this.style.animation = 'float 6s ease-in-out infinite, glow 2s ease-in-out infinite';
+            }, 1000);
+        });
+
+        // Make the message pulse occasionally
+        setInterval(() => {
+            const message = document.querySelector('.love-message');
+            const hearts = document.querySelector('.hearts');
+            
+            if (message && hearts) {
+                message.style.transform = 'scale(1.02)';
+                hearts.style.transform = 'translateX(-50%) scale(1.2)';
+                hearts.style.background = '#ff0066';
+                
+                setTimeout(() => {
+                    message.style.transform = 'scale(1)';
+                    hearts.style.transform = 'translateX(-50%) scale(1)';
+                    hearts.style.background = '#ff3366';
+                }, 300);
+            }
+        }, 5000);
+
+        // Initialize
+        window.onload = function() {
+            createPetals();
+            
+            // Check if image loaded successfully
+            const mainPhoto = document.getElementById('mainPhoto');
+            const fallback = document.getElementById('fallback');
+            
+            mainPhoto.onerror = function() {
+                this.style.display = 'none';
+                fallback.style.display = 'flex';
+            };
+            
+            // Start glow animation on message
+            const loveMessage = document.querySelector('.love-message');
+            if (loveMessage) {
+                loveMessage.style.animation = 'fadeInUp 2s ease-out, glow 3s ease-in-out infinite';
+            }
+        };
+    </script>
+</body>
+</html>
